@@ -8,7 +8,8 @@ on screen so a burst of errors cannot bury the page.
 
 Most toast libraries dismiss while the user is still reading. This one freezes the timer
 on `mouseenter` and `focusin`, so notifications stay reachable for pointer and keyboard users.
-Toasts render in a `role="status"` region with a plain dismiss button.
+Toasts render in a `role="status"` region with a plain dismiss button and a thin progress
+bar that shows how long the current toast has left.
 
 ## Install
 
@@ -48,8 +49,9 @@ push('Connection lost, retrying', { kind: 'error', duration: 0 });
 | `pause` / `resume` | `(id) => void` | Timer control; `Toast` wires these to hover and focus. |
 | `clear` | `() => void` | Removes every toast. |
 | `toasts` | readable store | Only for advanced rendering; `Toaster` consumes it. |
-| `Toast` | component | Single item, takes a `toast` prop. |
+| `Toast` | component | Single item, takes a `toast` prop and draws its own progress bar. |
 | `Toaster` | component | Fixed stack in the bottom-right corner. |
+| `Progress` | component | Standalone bar; takes `remaining` and `duration` in ms. |
 
 A live REPL is linked from the repo description: `https://svelte.dev/repl/<repl-id>`.
 
@@ -57,10 +59,12 @@ A live REPL is linked from the repo description: `https://svelte.dev/repl/<repl-
 
 ```
 src/lib/
-  toast.ts      store, timers, pause/resume bookkeeping
-  Toast.svelte  one toast with timer hooks and dismiss button
-  Toaster.svelte fixed stack, renders the queue
-  index.ts      public exports
+  toast.ts               store, timers, pause/resume bookkeeping
+  Toast.svelte           one toast with timer hooks, dismiss button and progress bar
+  Toaster.svelte         fixed stack, renders the queue
+  progress/progress.ts   remaining/duration clamping
+  progress/Progress.svelte  countdown bar
+  index.ts               public exports
 ```
 
 ## License

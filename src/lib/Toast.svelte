@@ -1,5 +1,6 @@
 <script lang="ts">
   import { dismiss, pause, resume, type Toast } from './toast';
+  import Progress from './progress/Progress.svelte';
 
   export let toast: Toast;
 </script>
@@ -24,14 +25,17 @@
   >
     &times;
   </button>
+  <Progress remaining={toast.remaining} duration={toast.duration} />
 </div>
 
 <style>
   .toast {
+    position: relative;
     display: flex;
     gap: 0.75rem;
     align-items: flex-start;
-    padding: 0.75rem 1rem;
+    padding: 0.75rem 1rem 0.875rem;
+    overflow: hidden;
     border: 1px solid #d4d4d8;
     border-left: 4px solid #52525b;
     border-radius: 0.5rem;
